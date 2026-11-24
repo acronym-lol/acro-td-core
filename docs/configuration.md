@@ -127,6 +127,7 @@ These parameters are defined on the `AcroVersionManager` component itself and co
 |------|-------|------|---------|------------------|-------------|
 | `Follow` | Follow | `toggle` | `True` | Always enabled | After a write through the MCP tools, the first network editor glides to the operators it made or changed, moving into their network if needed. Reads, perform mode and TouchDesigner's own networks never move it, and it stops when you pan or zoom. |
 | `Followtime` | Follow Time | `float` | `0.5` | `me.par.Follow` | Seconds the glide takes within a network; `0` jumps. Moving into another network is always a cut. |
+| `Annotate` | Annotate | `toggle` | `True` | Always enabled | `td_build` frames the groups an agent names with annotations: a title and a line or two on what each group does. Off, it skips them and says so. |
 
 The web server's port (`Webserverport`) is set automatically from the range 54200–54209; see the [MCP module docs](https://acronym-lol.github.io/acro-td-mcp/).
 
