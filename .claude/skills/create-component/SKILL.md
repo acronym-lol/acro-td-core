@@ -19,7 +19,7 @@ Scaffold a new TouchDesigner component using the ComponentCreator API.
    - `Comptype` — "base" or "container"?
    - Network protocols — MQTT, OSC in/out, TCP client/server, UDP in/out, WebSocket, Web client/server?
 
-3. Find an empty position for the new component using `td_find_empty` with `path="/components"`
+3. Find an empty position for the new component using `td_layout` with `path="/components"` and `space=[300, 200]`: the reply's `empty` is a clear `[x, y]`
 
 4. Create the component via `td_execute`:
 
@@ -30,8 +30,8 @@ s['Shortcut'] = 'COMPNAME'        # UPPERCASE, 2+ chars
 s['Opshortcut'] = True            # if user wants op.SHORTCUT access
 s['Comptype'] = 'base'            # or 'container'
 s['Path'] = '/components'
-s['Posx'] = <x from td_find_empty>
-s['Posy'] = <y from td_find_empty>
+s['Posx'] = <x from td_layout's empty>
+s['Posy'] = <y from td_layout's empty>
 # Set any network protocol flags as needed
 op.ACC.CreateComponent(s)
 ```

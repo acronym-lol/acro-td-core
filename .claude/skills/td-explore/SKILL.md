@@ -12,7 +12,7 @@ Explore the current TouchDesigner scene and save a persistent snapshot.
 
 1. First, check if TD is running using `td_health`
 
-2. Get the current pane/network location with `td_pane`
+2. Get the network the user is looking at, and what's selected, with `td_editor`
 
 3. Explore the scene structure:
    - Use `td_children` with `path="/"` and `depth=2` to get top-level structure

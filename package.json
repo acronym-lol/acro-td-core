@@ -5,6 +5,12 @@
   "scripts": {
     "postinstall": "npm --prefix modules/acro-td-mcp install",
     "build": "npm --prefix modules/acro-td-mcp run build",
-    "build:watch": "npm --prefix modules/acro-td-mcp run build:watch"
+    "build:watch": "npm --prefix modules/acro-td-mcp run build:watch",
+    "typecheck": "npm --prefix modules/acro-td-mcp run typecheck",
+    "test": "npm --prefix modules/acro-td-mcp test",
+    "test:py": "npm --prefix modules/acro-td-mcp run test:py",
+    "test:live": "npm --prefix modules/acro-td-mcp run test:live",
+    "bench": "npm --prefix modules/acro-td-mcp run bench --",
+    "trials": "npm --prefix modules/acro-td-mcp run trials --"
   }
 }

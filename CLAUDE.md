@@ -330,7 +330,7 @@ Theme files live in `modules/acro-td-theme-manager/themes/`. See that module's `
   def __init__(self, ownerComp):
       self.helper = ownerComp.op('helper')  # created via MCP, not extension
   ```
-- **Frame-sensitive operations**: Some TD operations require frame delays. Creating and destroying an operator in the same frame will crash TouchDesigner. OP Viewer TOPs need 1 frame after setting their path before the image is rendered. Use `run('code', args, delayFrames=1)` to defer operations.
+- **Frame-sensitive operations**: Some TD operations require frame delays. Creating and destroying an operator in the same frame will crash TouchDesigner. OP Viewer TOPs take several frames after setting their path before the image is drawn (a varying number; see `modules/acro-td-mcp/test/live/PROBES.md`). Use `run('code', args, delayFrames=1)` to defer operations. A delayed `run()` waits for play while the timeline is paused, which is how TD usually sits while you edit; add `delayRef=op('/ui')` to time it on the UI clock, which keeps counting.
 - **Node placement**: Before creating any operator or component, always check existing children and their positions in the target location to avoid placing new nodes on top of existing ones. Query positions first and choose a clear spot.
 - **debug() over print()**: TouchDesigner provides a built-in `debug()` function that is superior to `print()`. Always prefer `debug()` because it automatically includes the script location and operator path in the output, making it much easier to track down where messages originate. Use `debug('message')` instead of `print('message')`.
 

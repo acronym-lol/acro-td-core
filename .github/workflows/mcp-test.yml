@@ -1,0 +1,50 @@
+# Unit tests for the MCP module: the Node server (typecheck + node:test) and the
+# TD-side pure logic in scripts/acromcp_core.py (stdlib unittest). Neither needs
+# TouchDesigner. The live tests, benchmark and agent trials need a running TD and
+# are run by hand (see modules/acro-td-mcp/test/README.md).
+#
+# Python runs on 3.11, the version the official TouchDesigner 2025 builds bundle.
+#
+# Read-only on purpose (no bot commit), so it never makes a subtree push non-fast-forward.
+name: MCP tests
+
+on:
+  push:
+    paths:
+      - 'modules/acro-td-mcp/**'
+      - '.github/workflows/mcp-test.yml'
+  pull_request:
+    paths:
+      - 'modules/acro-td-mcp/**'
+      - '.github/workflows/mcp-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: modules/acro-td-mcp/package-lock.json
+      - run: npm ci
+        working-directory: modules/acro-td-mcp
+      - run: npm run typecheck
+        working-directory: modules/acro-td-mcp
+      - run: npm test
+        working-directory: modules/acro-td-mcp
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s test/py -t test/py -v
+        working-directory: modules/acro-td-mcp
