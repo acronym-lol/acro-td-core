@@ -1,0 +1,628 @@
+{
+  "instructions": "Tools for the running TouchDesigner (TD). td_guide has workflows and reference; td_help has the official page for an operator or class.\nTraps:\n- Parameter names are the internal ones (resolutionw, not Resolution); menus take the item name. A wrong name gets the closest ones.\n- A GLSL compile failure is only a warning on the TOP, and a failing Python callback is a script error; td_errors reports both, with the compile log.\n- run(..., delayFrames=N) waits for the timeline to play; add delayRef=op('/ui') to run while it's paused. td_health shows whether it's playing.\n- Operators made in Python land at 0,0; td_build places what it makes, td_arrange tidies. Writes report overlaps and new errors.\n- Notes go in annotations, not text DATs: td_build's annotate frames each group (short title, a line of body).",
+  "tools": [
+    {
+      "name": "td_health",
+      "title": "Health Check",
+      "description": "TouchDesigner's build, project, frame rate, and whether the timeline is playing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_instances",
+      "title": "List TD Instances",
+      "description": "Running TouchDesigner instances, and which one this server uses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_execute",
+      "title": "Execute Python",
+      "description": "Run Python in TouchDesigner like a notebook cell: returns the last line's value if it's an expression. print() comes back as stdout; an exception fails the call with its traceback. me is from_op; relative op() and parent() resolve from it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Python code"
+          },
+          "from_op": {
+            "description": "Operator the code runs as (me); default '/'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_op",
+      "title": "Inspect Operator",
+      "description": "An operator's wires, flags, size, problems, and parameters changed from default. pars: details (default, label, menu items) of matching parameters. type instead of path: a type's parameters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "pars": {
+            "description": "Name pattern, e.g. resolution* or tx ty",
+            "type": "string"
+          },
+          "type": {
+            "description": "e.g. noiseTOP",
+            "type": "string"
+          },
+          "all": {
+            "description": "Every parameter",
+            "type": "boolean"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_children",
+      "title": "List Children",
+      "description": "Operators under a path, filtered by type, name or tag; wires adds inputs, in signal order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Default '/'",
+            "type": "string"
+          },
+          "depth": {
+            "description": "Default 1",
+            "type": "number"
+          },
+          "type": {
+            "description": "Family (TOP), type (noiseTOP) or part (glsl)",
+            "type": "string"
+          },
+          "name": {
+            "description": "Pattern, e.g. noise*",
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "wires": {
+            "type": "boolean"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_set_par",
+      "title": "Set Parameters",
+      "description": "Set parameters: a value (menus take an item's name or label), or {expr}, {bind}, {reset:true}, {pulse:true}, {unbind:true}. A sequence name takes a list of blocks, e.g. vec: [{name, valuex}].",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "pars": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "path",
+          "pars"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_dat",
+      "title": "Read or Edit DAT",
+      "description": "Read a DAT's text or table rows, or edit it: text replaces all (or range), find/replace replaces every match. A file-synced DAT keeps its file's line endings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "range": {
+            "description": "[first, last] lines or rows, from 1",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "text": {
+            "type": "string"
+          },
+          "find": {
+            "type": "string"
+          },
+          "replace": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_view",
+      "title": "View Operator",
+      "description": "See any operator: a TOP's image, or the viewer of a CHOP, SOP, DAT or panel. Says when the image is blank.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "description": "256, 512 (default) or 1024 px",
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "delay_frames": {
+            "description": "Frames to wait first",
+            "type": "number"
+          },
+          "pulse": {
+            "description": "Pulse these first: '/path/op.par'",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "save": {
+            "description": "Return a file path, not the image",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_values",
+      "title": "Read Values",
+      "description": "Numbers, not a picture: a TOP's mean, range and grid of colours; CHOP channel stats; point counts; a DAT's first rows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "grid": {
+            "description": "TOP grid cells per side; default 4",
+            "type": "number"
+          },
+          "compare_to": {
+            "description": "Same-family operator to diff against",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_panel_click",
+      "title": "Panel Click",
+      "description": "Click a panel COMP at u,v: 0 to 1 from its bottom-left.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "u": {
+            "type": "number"
+          },
+          "v": {
+            "type": "number"
+          },
+          "clicks": {
+            "type": "number"
+          },
+          "button": {
+            "type": "string",
+            "enum": [
+              "left",
+              "middle",
+              "right"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "u",
+          "v"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_editor",
+      "title": "Network Editor",
+      "description": "What the user's network editor shows: network, view, current and selected operators.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_layout",
+      "title": "Get Layout",
+      "description": "A COMP's children with positions and sizes; space finds a clear spot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Default '/'",
+            "type": "string"
+          },
+          "space": {
+            "description": "[width, height]",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_build",
+      "title": "Build Operators",
+      "description": "Create, set and wire operators in one call, placed tidily. All checked first; existing names are updated, so re-runs are safe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent": {
+            "type": "string",
+            "description": "COMP to build in"
+          },
+          "ops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "description": "e.g. noiseTOP",
+                  "type": "string"
+                },
+                "pars": {
+                  "description": "Values, or {expr} or {bind}",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "inputs": {
+                  "description": "In order; [] disconnects",
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "at": {
+                  "description": "[x, y]",
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "annotate": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "blue",
+                    "green",
+                    "amber",
+                    "purple",
+                    "teal",
+                    "red",
+                    "grey"
+                  ]
+                },
+                "ops": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "ops"
+              ]
+            }
+          }
+        },
+        "required": [
+          "parent"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_arrange",
+      "title": "Arrange Network",
+      "description": "Tidy a COMP's network, or just named operators: wires left to right, clear of operators, annotations in rows, Selects for wires running back.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "ops": {
+            "description": "Only these",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "selects": {
+            "description": "false keeps them",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_errors",
+      "title": "Check Errors",
+      "description": "Errors, warnings, script errors and shader compile errors at a path and below.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Default '/'",
+            "type": "string"
+          },
+          "recurse": {
+            "description": "Default true",
+            "type": "boolean"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_guide",
+      "title": "TD Guide",
+      "description": "TouchDesigner workflows and reference; no topic gives the main guide.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "operators",
+              "rendering",
+              "glsl",
+              "patterns",
+              "pops",
+              "networking",
+              "audio",
+              "chops",
+              "python",
+              "ui"
+            ]
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_help",
+      "title": "TD Help Lookup",
+      "description": "Official docs for an operator ('Noise CHOP'), Python class ('Par Class') or topic. live: the class's Python members from the running TD.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "section": {
+            "description": "e.g. Parameters",
+            "type": "string"
+          },
+          "live": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "td_perf",
+      "title": "Performance",
+      "description": "Frame rate and time, and the operators under a path that cook, slowest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Default '/'",
+            "type": "string"
+          },
+          "top": {
+            "description": "How many; default 10",
+            "type": "number"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
