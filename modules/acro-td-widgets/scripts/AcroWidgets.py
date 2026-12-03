@@ -451,6 +451,10 @@ class AcroWidgets(CallbacksExt, AcroVersionExt):
     # Pulse handlers
     # -------------------------------------------------------------------------
 
+    def pulse_Reloadwidgets(self):
+        """Reload Widgets pulse handler: rediscover the widget library."""
+        self.UpdateWidgets()
+
     def pulse_Editextension(self):
         """Edit extension pulse handler."""
         ext_dat = self.ownerComp.op('AcroWidgets')

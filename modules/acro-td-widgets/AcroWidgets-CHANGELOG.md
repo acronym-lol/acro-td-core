@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.25] - 2026-12-02
+- Added the `parExecutes` DAT that passes the component's buttons to the extension, as the other components have. Force Version Bump, Reload Tox, Edit Callback DAT and Reload Widgets did nothing without it
+- Reload Widgets runs `UpdateWidgets()`. It had no handler
+- Removed the leftover `McWidgetsStored` storage key from `/AcroWidgets` itself. Nothing read it; the real storage is `AcroWidgetsStored` on `/AcroWidgets/data`
+
 ## [1.2.24] - 2026-12-02
 - `EnsureValidSelections()` clears `SelectedComponent` when its component no longer exists, so the `Selected` parameters stop warning about a missing operator
 - PopWin's window points at its own `widgetContainer` by default instead of a leftover `/Macrocosm/ui/snippets` path. `Open()` still sets it on every open
