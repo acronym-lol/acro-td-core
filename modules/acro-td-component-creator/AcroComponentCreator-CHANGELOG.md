@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.20] - 2026-12-03
+- The MQTT, Web Client, Web Server and WebSocket callback templates mixed tabs and spaces, so the DATs they made didn't compile. They use spaces now
+- The Web Client, Web Server and WebSocket callbacks called extension methods that don't exist (`onConnect`, `onServerStart` and so on). They call the ones the component template defines now: `onConnectWebclient`, `onServerStartWebServer`, `onConnectWebsocket` and the rest
+- The component template's WebSocket methods take `self`
+
 ## [1.0.19] - 2026-06-09
 - 
 
