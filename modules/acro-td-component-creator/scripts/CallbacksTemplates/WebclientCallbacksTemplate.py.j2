@@ -6,14 +6,13 @@
 # id - The request's unique identifier
 
 def onConnect(webClientDAT, id):
-    ext.{{shortcut}}.onConnect(webClientDAT, id)
-	return
-	
+    ext.{{shortcut}}.onConnectWebclient(webClientDAT, id)
+    return
+
 def onDisconnect(webClientDAT, id):
-    ext.{{shortcut}}.onDisconnect(webClientDAT, id)
-	return
+    ext.{{shortcut}}.onDisconnectWebclient(webClientDAT, id)
+    return
 
 def onResponse(webClientDAT, statusCode, headerDict, data, id):
-    ext.{{shortcut}}.onResponse(webClientDAT, statusCode, headerDict, data, id)
-	return
-	
+    ext.{{shortcut}}.onResponseWebclient(webClientDAT, statusCode, headerDict, data, id)
+    return
