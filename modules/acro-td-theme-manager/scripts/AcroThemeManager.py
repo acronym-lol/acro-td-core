@@ -270,6 +270,30 @@ class AcroThemeManager(CallbacksExt, AcroVersionExt):
         """Reference to the theme TextDAT"""
         return self.ownerComp.op('theme')
 
+    @property
+    def ThemePath(self):
+        """The theme file to load: Themefile, with a relative path looked up in
+        the project folder first and then in this module's folder (Repopath).
+
+        The saved default is relative to the acro-td-core repo
+        (modules/acro-td-theme-manager/themes/...), which only exists there.
+        Any other project loads the module from Repopath, so that prefix is
+        dropped and the rest is found under Repopath.
+        """
+        path = self.ownerComp.par.Themefile.eval()
+        if not path or os.path.isabs(path):
+            return path
+        if os.path.isfile(os.path.join(project.folder, path)):
+            return path
+        repo = self.ownerComp.par.Repopath.eval()
+        if not repo:
+            return path
+        rel = path.replace('\\', '/')
+        prefix = 'modules/acro-td-theme-manager/'
+        if rel.startswith(prefix):
+            rel = rel[len(prefix):]
+        return f"{repo}/{rel}".replace('\\', '/')
+
     # -------------------------------------------------------------------------
     # Theme Management
     # -------------------------------------------------------------------------
@@ -799,7 +823,7 @@ class AcroThemeManager(CallbacksExt, AcroVersionExt):
         """Export current ui.colors and component parameters to CSS file
 
         Args:
-            filepath: Output path (uses Themefile parameter if None)
+            filepath: Output path (uses ThemePath, the resolved Themefile, if None)
             name: Theme name for header comment
             include_tuik2: Include TUIK2 color parameters in export
             include_op: Include op shortcut parameters in export
@@ -838,7 +862,7 @@ class AcroThemeManager(CallbacksExt, AcroVersionExt):
         # Format as CSS
         css_content = self._cssParser.format_css(colors, name=name)
 
-        path = filepath or self.ownerComp.par.Themefile.eval()
+        path = filepath or self.ThemePath
         if path:
             with open(path, 'w') as f:
                 f.write(css_content)

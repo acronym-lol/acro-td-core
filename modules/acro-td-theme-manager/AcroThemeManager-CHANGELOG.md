@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1] - 2026-12-02
+- A relative `Themefile` is looked up in the project folder, then in the module folder (`Repopath`), so the default theme loads in projects outside acro-td-core. The new `ThemePath` property gives the resolved path, and the theme DAT and `SaveTheme()` use it
+
 ## [1.2.0] - 2026-08-28
 - Reset op shortcut and TUIK2 colors a theme omits instead of inheriting the previous theme's values
 - `SaveTheme()` now exports `op.SHORTCUT.par.*` colors; exports previously dropped every op section

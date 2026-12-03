@@ -69,9 +69,10 @@ Widgets are discovered via TouchDesigner's tag system:
 `AcroWidgets.EnsureValidSelections()` runs on init and via parexec on `op.AWWS.par.Widget` and `op.AWWCS.par.Widget`. It:
 
 - Resets either Widget par to the sentinel `/AcroWidgets/widgets/ui/empty` if the saved value doesn't resolve to a real op
+- Clears `SelectedComponent` if its saved `path` no longer resolves (the component was deleted), so the `Selected` parameters bound to it don't warn about a missing operator
 - Pads `SelectedComponent['extPaths']` to 4 empty strings so `extPaths[i]` lookups can't IndexError
 
-This means downstream parameter expressions can always assume the Widget pars point at a valid op and that `extPaths` is at least 4 long, even at first load.
+This means downstream parameter expressions can always assume the Widget pars point at a valid op, that `SelectedComponent['path']` is empty or real, and that `extPaths` is at least 4 long, even at first load.
 
 > **Caution:** `AcroWidgetContainer` is load-bearing for the whole UI system. The `op.AW` reference inside its code is intentional and must stay a global op shortcut — do not switch to relative paths. PopMenu uses TouchDesigner's built-in `op.TDResources.PopMenu`. Any change to `AcroWidgetContainer` should be small, isolated, and verified across nested-container, copy / paste / drag scenarios before merging.
 
