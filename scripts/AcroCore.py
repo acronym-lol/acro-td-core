@@ -78,8 +78,13 @@ class AcroCore(CallbacksExt, AcroVersionExt):
             p.changeType(PaneType.PANEL)
             
 
-            self.ownerComp.op('ui').par.w.expr = "ui.panes['acrocoreui'].topRight.x - ui.panes['acrocoreui'].bottomLeft.x"
-            self.ownerComp.op('ui').par.h.expr = "ui.panes['acrocoreui'].topRight.y - ui.panes['acrocoreui'].bottomLeft.y"
+            # Size the dashboard to the pane. Guarded, so closing the pane some
+            # other way leaves a zero size rather than an expression error.
+            pane = "ui.panes['acrocoreui']"
+            op.DASH.par.w.expr = f"{pane}.topRight.x - {pane}.bottomLeft.x if {pane} else 0"
+            op.DASH.par.h.expr = f"{pane}.topRight.y - {pane}.bottomLeft.y if {pane} else 0"
+            op.DASH.par.w.mode = ParMode.EXPRESSION
+            op.DASH.par.h.mode = ParMode.EXPRESSION
             self.CookUI()
             self.ownerComp.op('eval1').cook(force=True)
             

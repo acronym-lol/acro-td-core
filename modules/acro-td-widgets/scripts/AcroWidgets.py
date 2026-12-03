@@ -105,6 +105,9 @@ class AcroWidgets(CallbacksExt, AcroVersionExt):
         - op.AWWS.par.Widget (widgetSettings) and op.AWWCS.par.Widget
           (widgetContainerSettings) get reset to EMPTY_WIDGET_PATH whenever
           the saved value doesn't resolve to a real op.
+        - SelectedComponent is cleared when its saved path no longer resolves
+          (the component was deleted), so the `Selected` parameters bound to
+          it don't warn about a missing operator.
         - SelectedComponent['extPaths'] is padded so opviewer/extPaths[i]
           lookups can't IndexError.
 
@@ -123,6 +126,11 @@ class AcroWidgets(CallbacksExt, AcroVersionExt):
             sel = self.stored['SelectedComponent']
             # DependDict supports dict-like access; copy via getRaw if available
             raw = sel.getRaw() if hasattr(sel, 'getRaw') else dict(sel)
+            if raw.get('path') and op(raw['path']) is None:
+                self.stored['SelectedComponent'] = {
+                    'index': 0, 'name': '', 'path': '', 'parameters': [],
+                    'classes': [], 'extPaths': ['', '', '', '']}
+                return
             ext_paths = raw.get('extPaths') or []
             if len(ext_paths) < 4:
                 raw['extPaths'] = list(ext_paths) + [''] * (4 - len(ext_paths))

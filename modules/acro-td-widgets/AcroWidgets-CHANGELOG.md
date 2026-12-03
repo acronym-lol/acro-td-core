@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.24] - 2026-12-02
+- `EnsureValidSelections()` clears `SelectedComponent` when its component no longer exists, so the `Selected` parameters stop warning about a missing operator
+- PopWin's window points at its own `widgetContainer` by default instead of a leftover `/Macrocosm/ui/snippets` path. `Open()` still sets it on every open
+- Cleared the unused inner `Callbackdat` on both top menus in `widgetContainerSettings`. It still named `topMenuCallbacks` from before the split into `topMenuCallbacks1` and `2`
+
 ## [1.2.23] - 2026-10-27
 - Fixed widget and component updates
 
