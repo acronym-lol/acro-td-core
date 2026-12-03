@@ -2,15 +2,15 @@
 # dat - the WebSocket DAT
 
 def onConnect(dat):
-    ext.{{shortcut}}.onConnect(dat)
-	return
+    ext.{{shortcut}}.onConnectWebsocket(dat)
+    return
 
 # me - this DAT
 # dat - the WebSocket DAT
 
 def onDisconnect(dat):
-    ext.{{shortcut}}.onDisconnect(dat)
-	return
+    ext.{{shortcut}}.onDisconnectWebsocket(dat)
+    return
 
 # me - this DAT
 # dat - the DAT that received a message
@@ -20,8 +20,8 @@ def onDisconnect(dat):
 # Only text frame messages will be handled in this function.
 
 def onReceiveText(dat, rowIndex, message):
-    ext.{{shortcut}}.onReceiveText(dat, rowIndex, message)
-	return
+    ext.{{shortcut}}.onReceiveTextWebsocket(dat, rowIndex, message)
+    return
 
 
 # me - this DAT
@@ -31,8 +31,8 @@ def onReceiveText(dat, rowIndex, message):
 # Only binary frame messages will be handled in this function.
 
 def onReceiveBinary(dat, contents):
-    ext.{{shortcut}}.onReceiveBinary(dat, contents)
-	return
+    ext.{{shortcut}}.onReceiveBinaryWebsocket(dat, contents)
+    return
 
 # me - this DAT
 # dat - the DAT that received a message
@@ -41,8 +41,8 @@ def onReceiveBinary(dat, contents):
 # Only ping messages will be handled in this function.
 
 def onReceivePing(dat, contents):
-	ext.{{shortcut}}.onReceivePing(dat, contents)
-	return
+    ext.{{shortcut}}.onReceivePingWebsocket(dat, contents)
+    return
 
 # me - this DAT
 # dat - the DAT that received a message
@@ -51,8 +51,8 @@ def onReceivePing(dat, contents):
 # Only pong messages will be handled in this function.
 
 def onReceivePong(dat, contents):
-    ext.{{shortcut}}.onReceivePong(dat, contents)
-	return
+    ext.{{shortcut}}.onReceivePongWebsocket(dat, contents)
+    return
 
 
 # me - this DAT
@@ -62,7 +62,6 @@ def onReceivePong(dat, contents):
 # Use this method to monitor the websocket status messages
 
 def onMonitorMessage(dat, message):
-    ext.{{shortcut}}.onMonitorMessage(dat, message)
-	return
+    ext.{{shortcut}}.onMonitorMessageWebsocket(dat, message)
+    return
 
-	

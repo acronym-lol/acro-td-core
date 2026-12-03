@@ -235,32 +235,32 @@ class {{ class_name }}(CallbacksExt):
         return
 {% endif %}{% if include_websocket %}
     # on websocket connect
-    def onConnectWebsocket(dat):
+    def onConnectWebsocket(self, dat):
         return
 
     # on websocket disconnect
-    def onDisconnectWebsocket(dat):
+    def onDisconnectWebsocket(self, dat):
         return
 
     # on receive text websocket
-    def onReceiveTextWebsocket(dat, rowIndex, message):
+    def onReceiveTextWebsocket(self, dat, rowIndex, message):
         return
 
     # on receive binary websocket
-    def onReceiveBinaryWebsocket(dat, contents):
+    def onReceiveBinaryWebsocket(self, dat, contents):
         return
 
     # on receive ping websocket
-    def onReceivePingWebsocket(dat, contents):
+    def onReceivePingWebsocket(self, dat, contents):
         dat.sendPong(contents) # send a reply with same message
         return
 
     # on receive pong websocket
-    def onReceivePongWebsocket(dat, contents):
+    def onReceivePongWebsocket(self, dat, contents):
         return
 
     # on receive close websocket
-    def onMonitorMessageWebsocket(dat, message):
+    def onMonitorMessageWebsocket(self, dat, message):
         return
 
     def sendTextWebsocket(self, message):

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.11.3] - 2026-12-02
+- The dashboard's size expressions in table1 used the UI pane's old name, tddpui. They use acrocoreui now and read 0 while the pane is closed
+- ToggleUI sizes /dashboard to the pane when it opens the UI. Opening it had failed, looking for a ui component that no longer exists
+- Cleared the leftover warnings in AcroWidgets: a selection of a deleted component, PopWin's Macrocosm window path and the top menus' old callbacks name (AcroWidgets 1.2.24)
+- AcroWidgets' parameter buttons work, Force Version Bump among them, and a leftover storage key is gone (AcroWidgets 1.2.25)
+- The default theme loads in projects outside this repo (AcroThemeManager 1.2.1)
+- The component creator's MQTT, Web Client, Web Server and WebSocket options make components that compile and reach their extension methods (AcroComponentCreator 1.0.20)
+- Updated Jinja2 to 3.1.6, pip to 26.3, setuptools to 84.2.1 and the MCP server's cross-spawn to 7.1.2 for security fixes. An existing project's venv doesn't pick up the new versions by itself: run `acro-core\Scripts\python.exe -m pip install -r requirements.txt` from the project folder
+
 ## [1.11.2] - 2026-11-18
 - On macOS, setup.sh installs a login agent, so apps opened from Finder or the Dock keep the setup variables after a restart. It's executable now and refuses to run with sudo
 

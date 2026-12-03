@@ -434,13 +434,13 @@ def onReceive(dat, rowIndex, message, byteData, peer):
 
 ```python
 def onConnect(webClientDAT, id):
-    ext.SHORTCUT.onConnect(webClientDAT, id)
+    ext.SHORTCUT.onConnectWebclient(webClientDAT, id)
 
 def onDisconnect(webClientDAT, id):
-    ext.SHORTCUT.onDisconnect(webClientDAT, id)
+    ext.SHORTCUT.onDisconnectWebclient(webClientDAT, id)
 
 def onResponse(webClientDAT, statusCode, headerDict, data, id):
-    ext.SHORTCUT.onResponse(webClientDAT, statusCode, headerDict, data, id)
+    ext.SHORTCUT.onResponseWebclient(webClientDAT, statusCode, headerDict, data, id)
 ```
 
 **Extension methods added:** `onConnectWebclient`, `onDisconnectWebclient`, `onResponseWebclient`, `webclientRequest`
@@ -485,13 +485,13 @@ def onWebSocketReceiveText(webServerDAT, client, data):
 
 ```python
 def onConnect(dat):
-    ext.SHORTCUT.onConnect(dat)
+    ext.SHORTCUT.onConnectWebsocket(dat)
 
 def onReceiveText(dat, rowIndex, message):
-    ext.SHORTCUT.onReceiveText(dat, rowIndex, message)
+    ext.SHORTCUT.onReceiveTextWebsocket(dat, rowIndex, message)
 
 def onReceiveBinary(dat, contents):
-    ext.SHORTCUT.onReceiveBinary(dat, contents)
+    ext.SHORTCUT.onReceiveBinaryWebsocket(dat, contents)
 ```
 
 **Extension methods added:** `onConnectWebsocket`, `onDisconnectWebsocket`, `onReceiveTextWebsocket`, `onReceiveBinaryWebsocket`, `onReceivePingWebsocket`, `onReceivePongWebsocket`, `onMonitorMessageWebsocket`, `sendTextWebsocket`, `sendPongWebsocket`, `sendPingWebsocket`, `sendBinaryWebsocket`
@@ -516,9 +516,9 @@ The AcroComponentCreator uses 15 Jinja2 templates stored in `scripts/CallbacksTe
 | 10 | `TCPIPClientCallbacksTemplate.py.j2` | TCP/IP client callbacks that delegate `onConnect`, `onReceive`, and `onClose` to the extension via `onConnectTCP`, `onReceiveTCPMsg`, `onCloseTCP`. |
 | 11 | `TCPIPServerCallbacksTemplate.py.j2` | TCP/IP server callbacks that delegate `onConnect`, `onReceive`, and `onClose` to the extension via `onConnectTCPServer`, `onReceiveTCPServerMsg`, `onCloseTCPServer`. |
 | 12 | `UDPCallbacksTemplate.py.j2` | UDP receiver callbacks that delegate `onReceive` to the extension via `onReceiveUDPMsg`. |
-| 13 | `WebclientCallbacksTemplate.py.j2` | Web client callbacks that delegate `onConnect`, `onDisconnect`, and `onResponse` to the extension. |
+| 13 | `WebclientCallbacksTemplate.py.j2` | Web client callbacks that delegate `onConnect`, `onDisconnect`, and `onResponse` to the extension via `onConnectWebclient`, `onDisconnectWebclient`, `onResponseWebclient`. |
 | 14 | `WebserverCallbacksTemplate.py.j2` | Web server callbacks that delegate HTTP requests and WebSocket events to the extension. Notably, `onHTTPRequest` returns the response dictionary. |
-| 15 | `WebsocketCallbacksTemplate.py.j2` | WebSocket callbacks that delegate connect, disconnect, text, binary, ping, pong, and monitor events to the extension. |
+| 15 | `WebsocketCallbacksTemplate.py.j2` | WebSocket callbacks that delegate connect, disconnect, text, binary, ping, pong, and monitor events to the extension's `...Websocket` methods (`onConnectWebsocket` and so on). |
 
 ### Template Variables
 

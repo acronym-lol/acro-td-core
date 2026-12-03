@@ -28,7 +28,7 @@ themes/<name>.css → ThemeCSSParser → resolved RGBA dict
             (RGB only)         (RGBA TUIK2 pars)        (RGBA op pars)
 ```
 
-- The active theme is whichever CSS file is loaded into the manager's `theme` TextDAT (`Themefile` parameter).
+- The active theme is whichever CSS file is loaded into the manager's `theme` TextDAT (`Themefile` parameter, resolved by `ThemePath`).
 - A DAT Execute on the `theme` DAT calls `OnThemeChange` whenever the file content changes.
 - Each call diffs the new colors against the previously-applied set so that only changed values are written.
 
@@ -40,7 +40,7 @@ themes/<name>.css → ThemeCSSParser → resolved RGBA dict
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `Themefile` | `file` | Path to the active CSS theme file. The `theme` DAT loads this file and triggers `OnThemeChange`. |
+| `Themefile` | `file` | Path to the active CSS theme file. The `theme` DAT loads this file and triggers `OnThemeChange`. A relative path is looked up in the project folder, then in the module folder (`Repopath`), so the default `modules/acro-td-theme-manager/themes/td-default.css` also loads in projects outside this repo. |
 | `Loadonstart` | `toggle` | If on, the manager re-applies the active theme during `onStart` — guarantees `ui.colors` reflects the theme even if the file was edited externally. |
 | `Fixuionstart` | `toggle` | If on, runs the bundled set of TD UI fix-ups during `onStart` (bookmark buttons, time attributes, hashrow, transport, rangebar, FPS display). These rebuild parts of TD's stock UI that don't honor `ui.colors` cleanly. |
 | `Loadtheme` | `pulse` | Force-reload the theme from disk and re-apply all colors, bypassing the diff cache. |
@@ -151,6 +151,7 @@ Op shortcut parameters use the base template rather than their own parameter def
 | Property | Type | Description |
 |----------|------|-------------|
 | `ThemeDAT` | `DAT` | Reference to the manager's internal `theme` TextDAT. |
+| `ThemePath` | `str` | The theme file the `theme` DAT loads: `Themefile`, with a relative path found in the project folder or else under `Repopath` (a leading `modules/acro-td-theme-manager/` is dropped there). |
 
 ### Methods
 
@@ -158,7 +159,7 @@ Op shortcut parameters use the base template rather than their own parameter def
 |--------|-----------|---------|-------------|
 | `OnThemeChange(dat)` | `dat: DAT` | `None` | Called by the DAT Execute when the theme file content changes. Parses, splits by category, applies, and fires the `onThemeLoaded` callback. |
 | `Refresh()` | — | `None` | Force a full re-parse and re-apply. Clears the diff cache so every color is rewritten. |
-| `SaveTheme(filepath=None, name='Custom Theme', include_tuik2=True, include_op=True)` | `str?, str, bool, bool` | `None` | Write current `ui.colors` (and optionally the TUIK2 and `op.SHORTCUT` parameters) back out as a CSS file. Defaults to the configured `Themefile`. |
+| `SaveTheme(filepath=None, name='Custom Theme', include_tuik2=True, include_op=True)` | `str?, str, bool, bool` | `None` | Write current `ui.colors` (and optionally the TUIK2 and `op.SHORTCUT` parameters) back out as a CSS file. Defaults to the configured `Themefile`, resolved by `ThemePath`. |
 | `ExportDefault()` | — | `None` | Reset `ui.colors` to TD defaults and `op.SHORTCUT` parameters to their base template values, then save them as `themes/td-default.css` under the manager's `Repopath`. |
 | `ResetToDefaults()` | — | `None` | Reset `ui.colors` and TUIK2 parameter values to TD defaults, and `op.SHORTCUT` parameters to their base template values. Does not touch the theme file. |
 | `WriteTouchColorsFile(ui_colors=None, output_path=None)` | `dict?, str?` | `bool` | Export a `TouchColors` file to the project folder using current (or supplied) `ui.colors`. Preserves the install file's line endings, ordering, and unrelated lines byte-for-byte; only the keys present in `ui_colors` are overridden. Idempotent — writes a one-time `TouchColors.original` backup the first time it runs. |
