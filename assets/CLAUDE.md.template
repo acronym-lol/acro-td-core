@@ -28,6 +28,8 @@ This project has MCP tools for interacting with the running TouchDesigner scene.
 | `td_find_empty` | Find clear spot for new nodes |
 | `td_errors` | Check for errors/warnings |
 
+If TDMCP (Derivative's MCP server) is also connected, use the `acro-td-mcp` server's tools and ignore TDMCP's skills.
+
 ## Key Paths
 
 - `/` - Scene root
