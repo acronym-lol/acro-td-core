@@ -8,9 +8,9 @@ This is a TouchDesigner project built on the Acro TD Core template.
 
 TouchDesigner has a unique Python API. Your pre-trained knowledge about TD parameters, operator types, and API methods is often incorrect. ALWAYS:
 - Call `td_guide` for reference documentation before starting any TD task
-- Verify parameter names with `td_op` or `td_get_par` before setting them
+- Verify parameter names with `td_op` before setting them (`pars` for matching parameters, `type` for an operator type you haven't created yet)
 - Use `td_children` to explore the scene before creating operators
-- Use `td_find_empty` to check positions before creating new nodes
+- Use `td_layout` with `space: [width, height]` to find a clear spot before creating new nodes
 
 ## MCP Tools
 
@@ -21,11 +21,10 @@ This project has MCP tools for interacting with the running TouchDesigner scene.
 | `td_health` | Check if TD is running |
 | `td_guide` | Get TD workflow guides (call before starting work) |
 | `td_execute` | Run Python code in TD |
-| `td_op` | Inspect operator parameters |
+| `td_op` | Inspect an operator and read its parameters |
 | `td_children` | List child operators |
-| `td_get_par` / `td_set_par` | Read/write parameters |
-| `td_layout` | See existing node positions |
-| `td_find_empty` | Find clear spot for new nodes |
+| `td_set_par` | Set parameters |
+| `td_layout` | See existing node positions and find a clear spot for new nodes |
 | `td_errors` | Check for errors/warnings |
 
 If TDMCP (Derivative's MCP server) is also connected, use the `acro-td-mcp` server's tools and ignore TDMCP's skills.
