@@ -1,5 +1,5 @@
 ---
-name: td-explore
+name: explore-scene
 description: Explore the TouchDesigner scene and save a snapshot
 argument-hint: "[depth]"
 ---
