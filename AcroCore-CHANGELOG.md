@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.11.4] - 2026-12-15
+- The td-explore skill is now explore-scene, because Derivative's TDMCP uses td- for its own skills. In an existing project, replace the .claude/skills/td-explore folder by hand
+- New projects' CLAUDE.md names tools AcroMCP 2.0.0 has. It had listed td_get_par and td_find_empty, which are gone: use td_op and td_layout. Projects created earlier need the same edit by hand
+- New projects' CLAUDE.md says which MCP server to use when TDMCP is also connected
+- Git ignores the td-scene-snapshot.md that explore-scene writes, here and in new projects
+
 ## [1.11.3] - 2026-12-02
 - The dashboard's size expressions in table1 used the UI pane's old name, tddpui. They use acrocoreui now and read 0 while the pane is closed
 - ToggleUI sizes /dashboard to the pane when it opens the UI. Opening it had failed, looking for a ui component that no longer exists

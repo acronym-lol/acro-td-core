@@ -83,13 +83,13 @@ Key operator paths in this project:
 |------|-------------|-----------------|
 | `/` | Scene root | — |
 | `/AcroCore` | Main project component (file creation, environment) | `op.AC` |
-| `/AcroMCP` | HTTP API bridge for MCP server | — |
+| `/AcroMCP` | HTTP API bridge for MCP server | `op.AMCP` |
 | `/AcroComponentCreator` | Component scaffolding | `op.ACC` |
 | `/AcroHotkeyManager` | Central hotkey management | `op.AHM` |
-| `/AcroVersionManager` | Version/tox manager | — |
+| `/AcroVersionManager` | Version/tox manager | `op.AVM` |
 | `/AcroThemeManager` | Theme manager | `op.ATM` |
 | `/AcroWidgets` | Widget management system | `op.AW` |
-| `/components` | User components container | — |
+| `/components` | User components container | `op.comps` |
 | `/AcroMacros` | Macro management | `op.AM` |
 
 ## AcroComponentCreator — Component Scaffolding

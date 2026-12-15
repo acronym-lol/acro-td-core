@@ -40,5 +40,6 @@ alpacka.local.yml
 .DS_Store
 Thumbs.db
 
-# Claude Code
+# Claude Code (the snapshot is what the explore-scene skill writes)
 .claude/settings.local.json
+td-scene-snapshot.md
