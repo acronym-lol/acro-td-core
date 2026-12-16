@@ -54,6 +54,29 @@ describe("page parsing", () => {
     assert.match(out, /- second/);
   });
 
+  test("a page whose wrapper is closed isn't taken for one big parameter", () => {
+    const closed = PAGE.replace('<div class="printfooter">', '</div></div>\n<div class="printfooter">');
+    const out = parseWikiPage(closed, "fallback");
+    assert.match(out, /^## Summary$/m);
+    assert.match(out, /^## Parameters - Noise Page$/m);
+    assert.match(out, /^\*\*Seed\*\* `seed` — Any number; changes the pattern\.$/m);
+  });
+
+  test("reads the parameters of every operator family", () => {
+    for (const family of ["CHOP", "TOP", "SOP", "POP", "DAT", "COMP", "MAT"]) {
+      const out = parseWikiPage(PAGE.replace("parNameTOP", `parName${family}`), "fallback");
+      assert.match(out, /^\*\*Seed\*\* `seed` — /m, family);
+    }
+  });
+
+  test("code samples keep their layout and lose their coloring tags", () => {
+    const code = '<div class="mw-highlight"><pre><span></span><span class="k">def</span> <span class="nf">f</span>():\n' +
+      '    <span class="k">return</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span>\n</pre></div>';
+    const out = parseWikiPage(PAGE.replace("<table>", `${code}<table>`), "fallback");
+    assert.ok(out.includes("\ndef f():\n    return a < b\n"), out);
+    assert.doesNotMatch(out, /<\/?span/);
+  });
+
   test("drops edit links, the table of contents and the footer", () => {
     const out = parseWikiPage(PAGE, "fallback");
     assert.doesNotMatch(out, /\[edit\]/);

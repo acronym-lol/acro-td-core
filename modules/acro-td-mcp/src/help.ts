@@ -6,7 +6,7 @@
 
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { resolve } from "path";
-import { parse as parseHTML } from "node-html-parser";
+import { parse } from "node-html-parser";
 
 const WIKI_BASE_URL = "https://docs.derivative.ca";
 
@@ -119,6 +119,11 @@ export function buildVariants(name: string): string[] {
 // HTML → text extraction (pure)
 // ---------------------------------------------------------------------------
 
+// The parser keeps <pre> as raw text unless told otherwise, and the wiki's code samples are
+// full of syntax-coloring tags. Script and style stay raw, so their code isn't read as HTML.
+const parseHTML = (html: string) =>
+  parse(html, { blockTextElements: { script: true, noscript: true, style: true } });
+
 /**
  * Turn a MediaWiki page (offline mirror or docs.derivative.ca) into readable
  * markdown-ish text. `fallbackTitle` is used when the page has no heading.
@@ -202,6 +207,13 @@ function processNode(node: any, lines: string[]): void {
       if (text) lines.push(text, "");
       return;
     }
+    case "pre": {
+      // A code sample: one piece, with its line breaks and indentation
+      node.querySelectorAll("br").forEach((br: any) => br.replaceWith("\n"));
+      const text = node.text?.trim();
+      if (text) lines.push(text);
+      return;
+    }
     case "ul":
     case "ol": {
       for (const li of node.querySelectorAll(":scope > li")) {
@@ -212,9 +224,11 @@ function processNode(node: any, lines: string[]): void {
       return;
     }
     case "div": {
-      // Parameter divs have id matching the param code name
+      // A parameter's div has its name as a direct child. Looking any deeper would also match
+      // the div around the whole page, and turn the page into one parameter.
       const parName = node.querySelector(
-        ".parNameCHOP, .parNameTOP, .parNameSOP, .parNameDAT, .parNameCOMP, .parNameMAT"
+        ":scope > .parNameCHOP, :scope > .parNameTOP, :scope > .parNameSOP, :scope > .parNamePOP, " +
+        ":scope > .parNameDAT, :scope > .parNameCOMP, :scope > .parNameMAT"
       );
       const code = node.querySelector("code");
       if (parName && code) {
